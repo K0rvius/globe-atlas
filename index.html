@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GLOBE ATLAS — Interactive World Intelligence</title>
+<link rel="stylesheet" href="styles.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/",
+    "topojson-client": "https://cdn.jsdelivr.net/npm/topojson-client@3/+esm"
+  }
+}
+</script>
+</head>
+<body>
+
+<!-- Top scrolling news ticker -->
+<header id="ticker-bar">
+  <span class="ticker-label">▮ LIVE // WORLD WIRE</span>
+  <div class="ticker-viewport">
+    <div id="ticker-track" class="ticker-track">
+      <span class="ticker-item">Loading world headlines…</span>
+    </div>
+  </div>
+  <span id="ticker-source" class="ticker-source">REUTERS</span>
+</header>
+
+<!-- Left control panel -->
+<aside id="panel">
+  <h1 class="logo">GLOBE<span>ATLAS</span></h1>
+  <p class="tagline">INTERACTIVE WORLD INTELLIGENCE // v0.1 PROTOTYPE</p>
+
+  <section class="panel-section">
+    <h2>VIEW</h2>
+    <div class="btn-row">
+      <button id="btn-globe" class="view-btn active">◉ 3D GLOBE</button>
+      <button id="btn-flat" class="view-btn">▦ FLAT MAP</button>
+    </div>
+  </section>
+
+  <section class="panel-section">
+    <h2>OVERLAYS</h2>
+    <label class="toggle"><input type="checkbox" id="tgl-cities" checked><span class="box"></span> Largest cities <em>~40 markers</em></label>
+    <label class="toggle"><input type="checkbox" id="tgl-wonders"><span class="box"></span> Wonders of the World</label>
+    <label class="toggle"><input type="checkbox" id="tgl-f1"><span class="box"></span> F1 venues — 2026 calendar</label>
+    <label class="toggle"><input type="checkbox" id="tgl-cables"><span class="box"></span> Submarine cables</label>
+    <label class="toggle"><input type="checkbox" id="tgl-ussr"><span class="box"></span> USSR borders (1922–1991)</label>
+    <label class="toggle"><input type="checkbox" id="tgl-density"><span class="box"></span> Population density heatmap</label>
+  </section>
+
+  <section class="panel-section">
+    <h2>COLONIZED BY</h2>
+    <select id="sel-colonizer">
+      <option value="">— off —</option>
+      <option value="eng">England</option>
+      <option value="fra">France</option>
+      <option value="nld">Netherlands</option>
+      <option value="deu">Germany</option>
+      <option value="usa">USA</option>
+    </select>
+    <p class="hint">Matching countries highlight in red. Rough mapping — see README.</p>
+  </section>
+
+  <section class="panel-section" id="density-legend" hidden>
+    <h2>DENSITY — PEOPLE / KM²</h2>
+    <ul class="legend">
+      <li><i style="background:#2ecc71"></i>&lt; 25</li>
+      <li><i style="background:#a6d96a"></i>25 – 100</li>
+      <li><i style="background:#fee08b"></i>100 – 250</li>
+      <li><i style="background:#f46d43"></i>250 – 500</li>
+      <li><i style="background:#d73027"></i>&gt; 500</li>
+    </ul>
+  </section>
+
+  <p id="status" class="status">Booting…</p>
+</aside>
+
+<!-- Country / city info card -->
+<aside id="card" hidden>
+  <button id="card-close" title="Close">✕</button>
+  <div id="card-body"></div>
+</aside>
+
+<!-- 3D canvas mount -->
+<div id="scene"></div>
+
+<div id="hint">DRAG TO ROTATE &nbsp;·&nbsp; SCROLL TO ZOOM &nbsp;·&nbsp; CLICK A COUNTRY OR MARKER</div>
+<div id="toast" hidden></div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
