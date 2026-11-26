@@ -1,4 +1,4 @@
-# Globe Atlas — v0.1 Prototype
+# Globe Atlas — v0.2 Prototype
 
 A dark-mode-only, sci-fi/fintech-styled interactive world atlas: a rotating 3D
 Earth (or flat map) with clickable countries, city markers, live capital
@@ -6,6 +6,17 @@ weather + clocks, and a scrolling world-news ticker.
 
 Built from a rough point-form idea — this is a working prototype to decide
 direction, not a finished product.
+
+## What's new in v0.2
+
+- **Wikipedia country summaries** — every country card now shows a short
+  overview (verbatim from Wikipedia, capped at ~600 characters) below the
+  data fields, with the article's lead image at the top of the card when
+  one exists, and a "Summary from Wikipedia (CC BY-SA)" attribution link.
+  Summaries are baked into `wiki-summaries.js` at build time (197
+  countries, including all 113 in the `data.js` dataset), so the app needs
+  no extra runtime request. Regenerate with
+  `node scripts/fetch-wiki-summaries.mjs`.
 
 ## Run it
 
@@ -36,11 +47,13 @@ are loaded from CDNs / public APIs at runtime.
   counterparts.
 - **Country info card** — flag emoji, population, area, capital, largest city
   (when it isn't the capital), official language(s), system of government,
-  primary religion(s), climate, and a collapsible **Rankings** section (GDP
-  nominal, GDP per capita, literacy). Population/capital/languages/flag come
-  live from [REST Countries](https://restcountries.com); government /
-  religion / climate / GDP / literacy come from a static dataset in `data.js`
-  covering ~100 countries (approximate 2023–24 figures — see below).
+  primary religion(s), climate, a Wikipedia summary with lead image, and a
+  collapsible **Rankings** section (GDP nominal, GDP per capita, literacy).
+  Population/capital/languages/flag come live from
+  [REST Countries](https://restcountries.com); government / religion /
+  climate / GDP / literacy come from a static dataset in `data.js` covering
+  ~100 countries (approximate 2023–24 figures — see below); the summary
+  comes from `wiki-summaries.js` (197 countries, Wikipedia, CC BY-SA).
 - **Capital weather + live clock** — capital geocoded via Open-Meteo's
   geocoding API, current weather from Open-Meteo (no API key), clock via
   `Intl.DateTimeFormat` with the capital's IANA timezone, ticking every second.
@@ -110,6 +123,8 @@ are loaded from CDNs / public APIs at runtime.
 | `styles.css` | Dark sci-fi theme (cyan on near-black, monospace data) |
 | `app.js` | All logic: scene, outlines, markers, clicks, cards, weather, ticker, overlays |
 | `data.js` | Static datasets: country info, cities, wonders, F1 2026, colonizer map, USSR border, cable fallbacks |
+| `wiki-summaries.js` | Generated Wikipedia summaries (197 countries) + thumbnails + article links |
+| `scripts/fetch-wiki-summaries.mjs` | Regenerates `wiki-summaries.js` from the Wikipedia REST API |
 | `README.md` | This file |
 
 ## Tech

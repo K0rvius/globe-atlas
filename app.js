@@ -8,6 +8,7 @@ import {
   NAME_ALIASES, COUNTRY_INFO, LARGEST_CITY, CITIES, WONDERS, F1_VENUES,
   COLONIZER_MAP, USSR_BORDER, CABLES_FALLBACK, DENSITY_BUCKETS,
 } from "./data.js";
+import { WIKI_SUMMARIES } from "./wiki-summaries.js";
 
 // ---------------------------------------------------------------- constants
 const R = 1; // globe radius
@@ -397,11 +398,13 @@ function openCountryCard(feature) {
   const restName = NAME_ALIASES[feature.properties.name] ?? feature.properties.name;
   const rec = restLookup(restName);
   const info = COUNTRY_INFO[restName];
+  const wiki = WIKI_SUMMARIES[restName];
   const capital = rec?.capital?.[0];
   const largest = LARGEST_CITY[restName];
   const langs = rec?.languages ? Object.values(rec.languages).join(", ") : "—";
 
   cardBody.innerHTML = `
+    ${wiki?.thumb ? `<img class="wiki-thumb" src="${escapeHtml(wiki.thumb)}" alt="${escapeHtml(rec?.name?.common || feature.properties.name)} — image from Wikipedia" loading="lazy">` : ""}
     <div class="card-flag">${rec?.flag || "🏳️"}</div>
     <h2 class="card-title">${rec?.name?.common || feature.properties.name}</h2>
     <div class="card-sub">${[rec?.region, rec?.subregion].filter(Boolean).join(" · ") || "—"}</div>
@@ -415,6 +418,12 @@ function openCountryCard(feature) {
       <div class="card-field wide"><div class="k">Primary religion(s)</div><div class="v">${info?.religion || "—"}</div></div>
       <div class="card-field wide"><div class="k">Climate</div><div class="v">${info?.climate || "—"}</div></div>
     </div>
+    ${wiki ? `
+    <div class="wiki-summary">
+      <div class="k">About</div>
+      <p>${escapeHtml(wiki.text)}</p>
+      <div class="wiki-attr"><a href="${escapeHtml(wiki.url)}" target="_blank" rel="noopener">Summary from Wikipedia (CC BY-SA) ↗</a></div>
+    </div>` : ""}
     ${capital ? `
     <div class="weather-box" id="wx-box">⌛ Loading weather in ${capital}…</div>
     <div class="clock-box"><div class="k">TIME IN ${capital.toUpperCase()}</div><div class="clock" id="clock">--:--:--</div></div>` : ""}

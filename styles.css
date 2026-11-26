@@ -177,6 +177,22 @@ details.rankings summary {
 .rank-row .rv { font-family: var(--mono); color: #fff; text-align: right; }
 .card-note { margin-top: 12px; font-size: 11px; color: var(--muted); line-height: 1.5; }
 
+/* ---- Wikipedia summary (v0.2) ---- */
+.wiki-thumb {
+  width: 100%; max-height: 150px; object-fit: cover; display: block;
+  border-radius: 4px; border: 1px solid rgba(0, 229, 255, 0.2);
+  margin-bottom: 10px;
+}
+.wiki-summary { margin-top: 14px; }
+.wiki-summary .k {
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em;
+  color: var(--cyan-dim); text-transform: uppercase; margin-bottom: 5px;
+}
+.wiki-summary p { font-size: 13px; line-height: 1.6; color: var(--text); }
+.wiki-attr { margin-top: 7px; font-size: 11px; }
+.wiki-attr a { color: var(--cyan-dim); text-decoration: none; }
+.wiki-attr a:hover { color: var(--cyan); }
+
 /* ---- Bottom hint + toast ---- */
 #hint {
   position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%);
